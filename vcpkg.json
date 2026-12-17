@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "folder-gallery",
+  "version-semver": "0.3.2",
+  "description": "Folder Gallery - Windows desktop photo, video, and music gallery",
+  "dependencies": [
+    {
+      "name": "sqlite3",
+      "default-features": false,
+      "features": ["fts5", "json1"]
+    },
+    "libtiff",
+    {
+      "name": "libheif",
+      "default-features": false,
+      "features": ["hevc", "av1"]
+    },
+    {
+      "name": "libraw",
+      "default-features": false
+    },
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": ["avcodec", "avformat", "swscale", "swresample", "avfilter", "dav1d", "opus", "vpx"]
+    },
+    "qtbase",
+    "qtdeclarative",
+    "qtshadertools",
+    "qtimageformats",
+    "qtsvg",
+    "qtmultimedia",
+    "catch2"
+  ]
+}

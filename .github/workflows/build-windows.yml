@@ -1,0 +1,30 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Run vcpkg & CMake Windows Release Build
+        shell: pwsh
+        env:
+          VCPKG_ROOT: ${{ env.VCPKG_INSTALLATION_ROOT }}
+        run: |
+          ./scripts/build_windows_exe.ps1
+
+      - name: Upload FolderGallery Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FolderGallery-Windows
+          path: |
+            dist/win64/**
+            dist/FolderGallery-Setup-*.exe

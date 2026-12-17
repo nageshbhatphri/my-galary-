@@ -1,0 +1,8 @@
+#pragma once
+
+// Auto-generated from CMakeLists.txt (do not edit manually)
+#define FG_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define FG_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define FG_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define FG_VERSION_STRING "@PROJECT_VERSION@"
+#define FG_APP_NAME "Folder Gallery"
